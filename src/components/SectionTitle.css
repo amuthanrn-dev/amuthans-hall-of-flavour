@@ -1,0 +1,74 @@
+.section-title {
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.section-title h2 {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  color: var(--dark-olive);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-divider {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--antique-gold);
+  border-radius: 2px;
+  margin: 0 auto 1rem;
+}
+
+.text-left .section-divider {
+  margin-left: 0;
+}
+
+.text-right .section-divider {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.section-subtitle {
+  font-family: var(--font-dm-sans);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.text-left .section-subtitle {
+  margin-left: 0;
+}
+
+.text-right .section-subtitle {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    margin-bottom: 2rem;
+  }
+
+  .section-divider {
+    width: 50px;
+    height: 2px;
+  }
+}
