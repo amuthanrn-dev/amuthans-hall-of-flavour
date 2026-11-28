@@ -256,9 +256,89 @@
   flex-shrink: 0;
 }
 
+.food-card-qty-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.qty-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  background: var(--white);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: var(--dark-olive);
+  border-color: var(--dark-olive);
+  color: var(--white);
+}
+
+.qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--dark-olive);
+}
+
 @media (max-width: 768px) {
+  .food-card--default {
+    min-height: 300px;
+  }
+
   .food-card-content {
-    padding: 1.25rem;
+    padding: 1rem;
+  }
+
+  .food-card-name {
+    font-size: 1rem;
+  }
+
+  .food-card-price {
+    font-size: 1rem;
+  }
+
+  .food-card-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+  }
+
+  .food-card-tags {
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .food-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .food-card-image img {
+    object-fit: cover;
+  }
+
+  .food-card-footer {
+    margin-top: auto;
   }
 
   .food-card-overlay {

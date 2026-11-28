@@ -193,13 +193,56 @@
   bottom: 0;
   width: 280px;
   max-width: 85vw;
-  background: var(--bg-card);
+  background: var(--dark-olive);
+  color: var(--warm-ivory);
   z-index: 100;
   transform: translateX(100%);
   transition: transform var(--transition-normal);
   box-shadow: var(--shadow-strong);
-  padding: 2rem;
+  padding: 0;
   overflow-y: auto;
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(185, 154, 97, 0.25);
+}
+
+.mobile-menu-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-cinzel);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--warm-ivory);
+}
+
+.mobile-menu-logo .logo-brand {
+  color: var(--warm-ivory);
+  font-size: 0.9rem;
+}
+
+.mobile-menu-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--warm-ivory);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-menu-close:hover {
+  background: rgba(185, 154, 97, 0.15);
+  color: var(--antique-gold);
 }
 
 .mobile-menu.open {
@@ -213,18 +256,25 @@
 }
 
 .mobile-menu-link {
-  display: block;
-  padding: 1rem 0;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-light);
-  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(248, 245, 239, 0.85);
+  border-bottom: 1px solid rgba(185, 154, 97, 0.15);
+  transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
-.mobile-menu-link:hover,
+.mobile-menu-link:hover {
+  color: var(--warm-ivory);
+  background: rgba(185, 154, 97, 0.1);
+}
+
 .mobile-menu-link.active {
-  color: var(--dark-olive);
+  color: var(--antique-gold);
+  background: rgba(185, 154, 97, 0.1);
 }
 
 .cart-sidebar {

@@ -96,6 +96,35 @@ export default function Navbar() {
         role="navigation"
         aria-label="Mobile menu"
       >
+        <div className="mobile-menu-header">
+          <Link
+            to="/"
+            className="mobile-menu-logo"
+            aria-label="AMUTHAN'S HALL OF FLAVOUR Home"
+            onClick={closeMenus}
+          >
+            <span className="logo-icon" aria-hidden="true">
+              <img
+                src="/images/Amuthan Luxury Flavours Emblem.png"
+                alt=""
+                width="44"
+                height="44"
+                style={{ objectFit: 'contain', borderRadius: '50%' }}
+              />
+            </span>
+            <div className="logo-text">
+              <span className="logo-brand">AMUTHAN'S</span>
+              <span className="logo-brand">HALL OF FLAVOUR</span>
+            </div>
+          </Link>
+          <button
+            className="mobile-menu-close"
+            onClick={closeMenus}
+            aria-label="Close menu"
+          >
+            <X size={24} aria-hidden="true" />
+          </button>
+        </div>
         <ul className="mobile-menu-links" role="menubar">
           {navLinks.map((link) => (
             <li key={link.path} role="none">
