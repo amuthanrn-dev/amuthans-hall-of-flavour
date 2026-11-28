@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, Clock, Users, Mail, Phone, CheckCircle, AlertCircle } from 'lucide-react';
+import { Calendar, Clock, Users, CheckCircle, AlertCircle } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
 import Button from '../components/Button';
 import './Reservation.css';
@@ -11,7 +11,7 @@ export default function Reservation() {
     phone: '',
     date: '',
     time: '',
-    guests: '2',
+    guests: '',
     requests: '',
   });
   const [errors, setErrors] = useState({});
@@ -117,15 +117,6 @@ export default function Reservation() {
     setErrors({});
   };
 
-  const inputFields = [
-    { name: 'fullName', label: 'Full Name', type: 'text', placeholder: 'Enter your full name', icon: Users },
-    { name: 'email', label: 'Email Address', type: 'email', placeholder: 'your@email.com', icon: Mail },
-    { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+91 98765 43210', icon: Phone },
-    { name: 'date', label: 'Reservation Date', type: 'date', min: today, max: maxDateStr, icon: Calendar },
-    { name: 'time', label: 'Reservation Time', type: 'select', options: timeSlots, icon: Clock },
-    { name: 'guests', label: 'Number of Guests', type: 'select', options: Array.from({ length: 12 }, (_, i) => (i + 1).toString()), icon: Users },
-  ];
-
   return (
     <div className="reservation-page">
       <section className="page-header" aria-labelledby="reservation-title">
@@ -218,7 +209,6 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="fullName">Full Name <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Users size={20} aria-hidden="true" />
                         <input
                           type="text"
                           id="fullName"
@@ -226,7 +216,6 @@ export default function Reservation() {
                           value={formData.fullName}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          placeholder="Enter your full name"
                           required
                           aria-invalid={touched.fullName && !!errors.fullName}
                           aria-describedby={touched.fullName && errors.fullName ? 'fullName-error' : undefined}
@@ -244,7 +233,6 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="email">Email Address <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Mail size={20} aria-hidden="true" />
                         <input
                           type="email"
                           id="email"
@@ -252,7 +240,6 @@ export default function Reservation() {
                           value={formData.email}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          placeholder="your@email.com"
                           required
                           aria-invalid={touched.email && !!errors.email}
                           aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
@@ -272,7 +259,6 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="phone">Phone Number <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Phone size={20} aria-hidden="true" />
                         <input
                           type="tel"
                           id="phone"
@@ -280,7 +266,6 @@ export default function Reservation() {
                           value={formData.phone}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          placeholder="+91 98765 43210"
                           required
                           aria-invalid={touched.phone && !!errors.phone}
                           aria-describedby={touched.phone && errors.phone ? 'phone-error' : undefined}
@@ -298,11 +283,10 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="guests">Number of Guests <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Users size={20} aria-hidden="true" />
                         <select
                           id="guests"
                           name="guests"
-                          value={formData.guests}
+                          value={formData.guests || ''}
                           onChange={handleChange}
                           onBlur={handleBlur}
                           required
@@ -327,7 +311,6 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="date">Reservation Date <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Calendar size={20} aria-hidden="true" />
                         <input
                           type="date"
                           id="date"
@@ -337,6 +320,7 @@ export default function Reservation() {
                           onBlur={handleBlur}
                           min={today}
                           max={maxDateStr}
+                          placeholder="dd-mm-yyyy"
                           required
                           aria-invalid={touched.date && !!errors.date}
                           aria-describedby={touched.date && errors.date ? 'date-error' : undefined}
@@ -353,7 +337,6 @@ export default function Reservation() {
                     <div className="form-group">
                       <label htmlFor="time">Reservation Time <span className="required" aria-hidden="true">*</span></label>
                       <div className="input-wrapper">
-                        <Clock size={20} aria-hidden="true" />
                         <select
                           id="time"
                           name="time"
